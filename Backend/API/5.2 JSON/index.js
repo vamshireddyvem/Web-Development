@@ -13,30 +13,30 @@ app.use(express.static("public"));
 app.use(bodyParser.urlencoded({ extended: true }));
 
 const recipe=JSON.parse(recipeJSON);
-
+let recipe_data;
 app.get("/", (req, res) => {
-  res.render("index.ejs");
+  res.render("index.ejs",{selectedChoice:recipe_data});
 });
 
 app.post("/recipe", (req, res) => {
   //Step 3: Write your code here to make this behave like the solution website.
   const selectedChoice=req.body.choice;
-  let recipes;
+  
   switch (selectedChoice) {
     case "chicken":
-      recipes = recipe[0];
+      recipe_data = recipe[0];
       break;
     case "beef":
-      recipes = recipe[1];
+      recipe_data = recipe[1];
       break;
     case "fish":
-      recipes = recipe[2];
+      recipe_data = recipe[2];
       break;
     default:
       break;
   }
   //Step 4: Add code to views/index.ejs to use the recieved recipe object.
-  res.render("index.ejs", { selectedChoice: recipes });
+  res.redirect("/");
 });
 
 app.listen(port, () => {
